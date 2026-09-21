@@ -322,7 +322,7 @@ struct SettingsView: View {
 
             Button {
                 HapticManager.buttonTap()
-                UserDefaults.standard.removeObject(forKey: "lgTV_clientKey")
+                tv.resetPairingKey()
             } label: {
                 HStack {
                     Image(systemName: "arrow.triangle.2.circlepath")

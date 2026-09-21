@@ -118,9 +118,31 @@ class LGTVService: ObservableObject {
     private var urlSession: URLSession?
     private var pointerSocketTask: URLSessionWebSocketTask?
     private let sessionDelegate = TVSessionDelegate()
+    static let clientKeyStorageKey = "lgTV_clientKey"
+
+    /// The TV's pairing key. Stored in the Keychain rather than `UserDefaults`
+    /// so it survives an app reinstall — otherwise the TV shows the
+    /// "accept this connection" prompt again every time the app is reinstalled.
     private var clientKey: String? {
-        get { UserDefaults.standard.string(forKey: "lgTV_clientKey") }
-        set { UserDefaults.standard.set(newValue, forKey: "lgTV_clientKey") }
+        get {
+            if let key = KeychainStore.string(forKey: Self.clientKeyStorageKey) { return key }
+
+            // One-time migration for users coming from a build that kept the
+            // key in UserDefaults, so they aren't forced to re-pair.
+            if let legacy = UserDefaults.standard.string(forKey: Self.clientKeyStorageKey) {
+                KeychainStore.set(legacy, forKey: Self.clientKeyStorageKey)
+                UserDefaults.standard.removeObject(forKey: Self.clientKeyStorageKey)
+                return legacy
+            }
+
+            return nil
+        }
+        set { KeychainStore.set(newValue, forKey: Self.clientKeyStorageKey) }
+    }
+
+    /// Forgets the pairing key. The TV will prompt to accept on next connect.
+    func resetPairingKey() {
+        clientKey = nil
     }
     
     var tvIP: String {

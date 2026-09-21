@@ -4,9 +4,9 @@ name: Deploy GitHub Pages
 # to GitHub Pages. After this runs once, enable Pages in the repo:
 #   Settings → Pages → Build and deployment → Source: "GitHub Actions"
 # Live URLs:
-#   https://kitdesai-ai.github.io/lgremote/
-#   https://kitdesai-ai.github.io/lgremote/privacy-policy.html
-#   https://kitdesai-ai.github.io/lgremote/support.html
+#   https://kitdesai-ai.github.io/LGRemote/
+#   https://kitdesai-ai.github.io/LGRemote/privacy-policy.html
+#   https://kitdesai-ai.github.io/LGRemote/support.html
 
 on:
   push:
