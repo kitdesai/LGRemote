@@ -13,8 +13,8 @@ Justification (for your own records — confirmed from the source code):
 - No analytics, crash-reporting, advertising, or tracking SDKs are linked.
 - The only network connection is a WebSocket from the app to the user's TV on the
   local network (`LGTVService.swift`). Nothing is sent to any server we control.
-- The TV IP address, MAC address, and SSAP pairing key are stored **locally** in
-  `UserDefaults` on the device. They are never transmitted off-device.
+- The TV IP address and MAC address are stored **locally** in `UserDefaults`, and the
+  SSAP pairing key in the device **Keychain**. Neither is ever transmitted off-device.
 - No account, login, or contact information is requested.
 
 ## Tracking
