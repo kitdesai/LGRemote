@@ -82,12 +82,12 @@ lg,tv,remote,webos,smart tv,wol,wake on lan,volume,channel,hdmi,input,television
 
 ### Support URL (required)
 ```
-https://kitdesai-ai.github.io/lgremote/support.html
+https://kitdesai-ai.github.io/LGRemote/support.html
 ```
 
 ### Marketing URL (optional)
 ```
-https://kitdesai-ai.github.io/lgremote/
+https://kitdesai-ai.github.io/LGRemote/
 ```
 
 ### Copyright
@@ -111,7 +111,7 @@ Initial release.
 
 ## Privacy Policy URL (required, set under App Privacy)
 ```
-https://kitdesai-ai.github.io/lgremote/privacy-policy.html
+https://kitdesai-ai.github.io/LGRemote/privacy-policy.html
 ```
 
 See `app-privacy.md` for the full App Privacy ("nutrition label") answers.

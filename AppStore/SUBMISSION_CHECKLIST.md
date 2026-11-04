@@ -23,8 +23,12 @@ The Pages workflow deploys on push to **main/master**. So:
    **Actions → Deploy GitHub Pages → Run workflow**).
 2. In the repo: **Settings → Pages → Source: GitHub Actions**, then enable Pages.
 3. Confirm these load:
-   - [ ] `https://kitdesai-ai.github.io/lgremote/privacy-policy.html`
-   - [ ] `https://kitdesai-ai.github.io/lgremote/support.html`
+   - [x] `https://kitdesai-ai.github.io/LGRemote/privacy-policy.html` — verified 200
+   - [x] `https://kitdesai-ai.github.io/LGRemote/support.html` — verified 200
+
+> **Note the casing:** the path is `/LGRemote/`, not `/lgremote/`. GitHub Pages
+> paths are case-sensitive and the lowercase form 404s. Paste these exact URLs
+> into App Store Connect — a broken Privacy Policy URL is an automatic rejection.
 
 > If you'd rather not wait on a merge: in **Settings → Pages**, you can instead
 > set Source to "Deploy from a branch", pick this branch and the `/docs` folder.
@@ -32,7 +36,8 @@ The Pages workflow deploys on push to **main/master**. So:
 ---
 
 ## 2. Capture screenshots (needs a Mac — see screenshots.md)
-- [ ] 6.9" iPhone, **1320 × 2868**, 4–6 shots (main remote, D-pad, settings/discovery, input picker, onboarding)
+- [x] 6.9" iPhone, **1320 × 2868** — 4 shots ready in `screenshots/`
+      (`01-remote`, `02-input`, `03-dpad`, `04-discovery`)
 
 ---
 
@@ -110,6 +115,6 @@ xcodebuild -exportArchive \
 | Category | Utilities (Entertainment secondary) |
 | Age rating | 4+ |
 | Privacy | Data Not Collected |
-| Privacy URL | https://kitdesai-ai.github.io/lgremote/privacy-policy.html |
-| Support URL | https://kitdesai-ai.github.io/lgremote/support.html |
+| Privacy URL | https://kitdesai-ai.github.io/LGRemote/privacy-policy.html |
+| Support URL | https://kitdesai-ai.github.io/LGRemote/support.html |
 | Keywords | 96 / 100 chars (see metadata.md) |
